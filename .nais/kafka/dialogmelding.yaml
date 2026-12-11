@@ -40,3 +40,6 @@ spec:
     - team: tbd
       application: sporhund
       access: read
+    - team: teamsykefravr
+      application: tmp-kafka-topic-4aa9f8
+      access: read
