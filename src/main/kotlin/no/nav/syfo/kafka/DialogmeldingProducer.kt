@@ -51,7 +51,7 @@ class DialogmeldingProducer(
     ): DialogmeldingForKafka {
         return DialogmeldingForKafka(
             msgId = receivedDialogmelding.msgId,
-            msgType = receivedDialogmelding.msgType,
+            msgType = receivedDialogmelding.msgType.toKafkaMsgType(),
             navLogId = receivedDialogmelding.navLogId,
             mottattTidspunkt = receivedDialogmelding.mottattDato,
             conversationRef = receivedDialogmelding.conversationRef,
@@ -90,6 +90,12 @@ class DialogmeldingProducer(
         private val log = LoggerFactory.getLogger(DialogmeldingProducer::class.java)
     }
 }
+
+private fun String.toKafkaMsgType(): String =
+    when (this) {
+        "DIALOG_SVAR_FORESPORSEL_NAV" -> "DIALOG_SVAR"
+        else -> this
+    }
 
 fun XMLEIFellesformat.removeVedlegg() {
     val outerMsgHead = this.get<XMLMsgHead>()
