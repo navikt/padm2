@@ -234,6 +234,24 @@ internal class DialogmeldingProducerTest {
         assertEquals("1", dialogmeldingForKafka.dialogmelding.innkallingMoterespons!!.temaKode.v)
     }
 
+    @Test
+    internal fun `Normaliserer svar på NAV-foresporsel ved publisering`() {
+        setupTestData(
+            getFileAsStringISO88591("src/test/resources/dialogmelding_dialog_svar_innkalling_dialogmote.xml")
+                .replace("DIALOG_SVAR", "DIALOG_SVAR_FORESPORSEL_NAV")
+        )
+
+        val dialogmeldingForKafka = dialogmeldingProducer.createDialogmeldingForKafka(
+            receivedDialogmelding = receivedDialogmelding,
+            avsenderBehandler = null,
+            journalpostId = journalpostId,
+            antallVedlegg = 0,
+        )
+
+        assertEquals("DIALOG_SVAR_FORESPORSEL_NAV", receivedDialogmelding.msgType)
+        assertEquals("DIALOG_SVAR", dialogmeldingForKafka.msgType)
+    }
+
     fun setupTestData(inputMessageText: String) {
         fellesformat = safeUnmarshal(inputMessageText)
 
